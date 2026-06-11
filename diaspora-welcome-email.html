@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diaspora Account Welcome Email</title>
+  <style>
+    :root {
+      --black: #030302;
+      --gold: #bfa244;
+      --gold-dark: #9f7d1d;
+      --grey: #d8d8d8;
+      --sand: #e4dfd6;
+      --footer: #292929;
+      --text: #070707;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f1f1f1;
+      color: var(--text);
+      font-family: "Poppins", "Montserrat", "Aptos", Arial, sans-serif;
+      line-height: 1.35;
+    }
+
+    .email {
+      width: min(100%, 416px);
+      margin: 0 auto;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding-bottom: 118px;
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-title {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 0;
+      padding: 32px 24px 30px;
+      border-radius: 22px;
+      background: var(--gold);
+      text-align: center;
+      font-size: 36px;
+      line-height: 1.14;
+      font-weight: 900;
+    }
+
+    .welcome {
+      padding: 24px 34px 38px;
+      text-align: center;
+    }
+
+    .welcome h1 {
+      margin: 0 0 30px;
+      font-size: 25px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .welcome h2 {
+      margin: 0 0 26px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .welcome p {
+      margin: 0 0 24px;
+      font-size: 14px;
+    }
+
+    .details {
+      margin: 0 22px 32px;
+      padding: 30px 27px 26px;
+      background: var(--grey);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .details h2 {
+      margin: 0 0 28px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .details p {
+      margin: 0 0 24px;
+    }
+
+    .details .note {
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .plane {
+      display: block;
+      width: calc(100% - 80px);
+      margin: 0 auto 28px;
+      border-radius: 10px;
+      height: auto;
+    }
+
+    .next-step {
+      margin: 0 22px 39px;
+      padding: 24px 28px 28px;
+      background: var(--grey);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .next-step h2 {
+      margin: 0 0 2px;
+      font-size: 28px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .next-step p {
+      margin: 0;
+    }
+
+    .next {
+      padding: 0 36px 47px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .next h2 {
+      margin: 0 0 22px;
+      color: var(--gold);
+      font-size: 27px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .next p {
+      margin: 0 0 25px;
+    }
+
+    .highlight {
+      display: inline;
+      padding: 1px 5px 2px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: #050505;
+      font-weight: 800;
+      line-height: 1.3;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .support .highlight {
+      background: var(--gold-dark);
+    }
+
+    .feedback {
+      margin: 0 1px 45px;
+      padding: 18px 20px;
+      border-radius: 13px;
+      background: var(--sand);
+      display: grid;
+      grid-template-columns: 161px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .feedback img {
+      display: block;
+      width: 161px;
+      height: 203px;
+      object-fit: cover;
+      border-radius: 13px;
+    }
+
+    .feedback h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.02;
+      font-weight: 900;
+    }
+
+    .feedback p {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 3px 8px 4px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: #050505;
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .support {
+      margin: 0 34px 40px;
+      padding: 27px 21px 28px;
+      border-radius: 22px;
+      background: var(--gold);
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .support p {
+      margin: 0 0 30px;
+    }
+
+    .support p:last-child {
+      margin-bottom: 0;
+    }
+
+    .closing {
+      padding: 0 38px 44px;
+      text-align: center;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.18;
+      font-weight: 600;
+    }
+
+    .pattern {
+      display: block;
+      width: 100%;
+      height: 28px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .footer {
+      padding: 23px 24px 25px;
+      background: var(--footer);
+      color: #fff;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 390px) {
+      .hero-title {
+        left: 28px;
+        right: 28px;
+        font-size: 33px;
+      }
+
+      .feedback {
+        grid-template-columns: 145px 1fr;
+        gap: 16px;
+        padding-inline: 16px;
+      }
+
+      .feedback img {
+        width: 145px;
+        height: 183px;
+      }
+
+      .feedback h2 {
+        font-size: 27px;
+      }
+
+      .feedback p {
+        font-size: 19px;
+      }
+
+      .support {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="email" role="article" aria-label="Diaspora account welcome email">
+    <section class="hero">
+      <img src="airport-hero.png" alt="Traveler standing with luggage in an airport">
+      <div class="hero-title">From Home<br>or Abroad<br>[First Name]</div>
+    </section>
+
+    <section class="welcome">
+      <h1>Welcome to Banking<br>that moves with You!</h1>
+      <h2>Dear [First Name],</h2>
+      <p>Welcome to banking that was made just for you. You didn’t just open an account; you unlocked a lifestyle.</p>
+      <p>Whether you’re stacking savings, building wealth that outlives you, or staying connected to home from across the globe, this is your kind of banking.</p>
+    </section>
+
+    <section class="details">
+      <h2>To begin, here are your account details:</h2>
+      <p>Account Name -<br>Account Number - XXXXXXXXXX<br>Billing Account Number - XXXXXXXXXX<br>(used for transaction charges only).</p>
+      <p class="note">You can read more about why this account is only for your transaction charges here.</p>
+      <p>Account Type -<br>Currency -</p>
+    </section>
+
+    <img class="plane" src="woman.png" alt="Passenger using a phone by an airplane window">
+
+    <section class="next-step">
+      <h2>Next Step:</h2>
+      <p>To complete your account opening, please send a digital copy or a clear sample of your signature to <strong>help@altbank.ng</strong> using your registered email. This step helps us verify your identity and ensure smooth processing of your transactions.</p>
+    </section>
+
+    <section class="next">
+      <h2>What’s Next?</h2>
+      <p><span class="highlight">Download the AltBank app</span><br>Track your spending, make seamless payments, and stay connected to your money, anytime, anywhere.</p>
+      <p><span class="highlight">Fund your account on the NRBVN platform.</span><br>Use Sterling Bank as the beneficiary Bank and NAMENGLA as the SWIFT code.</p>
+      <p><span class="highlight">Grow your wealth with Altinvest</span><br>Our investment platform opens doors to real opportunities: Sukuk, Real Estate, Gold, and more.</p>
+      <p><span class="highlight">Own a home away from home</span><br>Our Home Finance gives you the opportunity to own a home easily and pay in instalments, too.</p>
+    </section>
+
+    <section class="feedback">
+      <img src="feedback-portrait.png" alt="Smiling partner portrait">
+      <div>
+        <h2>We'd love your feedback!</h2>
+        <p>Tell us about your onboarding experience.</p>
+        <a class="button" href="#">CLICK HERE</a>
+      </div>
+    </section>
+
+    <section class="support">
+      <p>Need support? Log and track any requests through the <span class="highlight">Customer Portal.</span></p>
+      <p>We’re only a click away.</p>
+    </section>
+
+    <section class="closing">Here’s to new beginnings<br>and shared success.</section>
+
+    <img class="pattern" src="bottom-pattern.png" alt="">
+
+    <footer class="footer">
+      Your Partner,<br>
+      The Alternative Bank
+    </footer>
+  </main>
+</body>
+</html>
